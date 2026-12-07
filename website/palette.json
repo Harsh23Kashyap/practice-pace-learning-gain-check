@@ -1,0 +1,15 @@
+{
+ "pairs": [
+  {"name": "light ink on paper", "fg": "#22201c", "bg": "#fbf8f1", "kind": "text"},
+  {"name": "light secondary on paper", "fg": "#5e584e", "bg": "#fbf8f1", "kind": "text"},
+  {"name": "light accent ink on paper", "fg": "#2e176d", "bg": "#fbf8f1", "kind": "text"},
+  {"name": "light accent ink on pressed button", "fg": "#2e176d", "bg": "#ebe6f5", "kind": "text"},
+  {"name": "light box line on paper", "fg": "#857c6c", "bg": "#fbf8f1", "kind": "ui"},
+  {"name": "light ink on pressed button", "fg": "#22201c", "bg": "#ebe6f5", "kind": "text"},
+  {"name": "dark chalk on slate", "fg": "#ede8dd", "bg": "#1b1a17", "kind": "text"},
+  {"name": "dark secondary on slate", "fg": "#b9b1a2", "bg": "#1b1a17", "kind": "text"},
+  {"name": "dark accent on slate", "fg": "#b9a8f0", "bg": "#1b1a17", "kind": "text"},
+  {"name": "dark box line on slate", "fg": "#8d8576", "bg": "#1b1a17", "kind": "ui"},
+  {"name": "dark chalk on pressed button", "fg": "#ede8dd", "bg": "#2c2640", "kind": "text"}
+ ]
+}

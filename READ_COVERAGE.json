@@ -1,0 +1,11 @@
+{"paper": {"title": "Does Difficulty even Matter? Investigating Difficulty Adjustment and Practice Behavior in an Open-Ended Learning Task", "version": "arXiv 2311.01934v1", "url": "https://arxiv.org/abs/2311.01934", "pdf_sha256": "c03ce3c5881f12b7bf479e3271959f16f518818bd4820abbaa81b6b45d63db54"},
+ "depth": "express",
+ "sections_read": ["Abstract", "1 Introduction", "3 Study Design", "4 Analysis", "5 Results", "6 Discussion", "7 Conclusion (limitations)"],
+ "pages_total": 16, "pages_read": 12, "pages_skimmed": 4,
+ "pages_read_list": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+ "pages_skimmed_list": [3, 14, 15, 16],
+ "figures_total": 5, "figures_inspected": ["Fig. 3 (caption)", "Fig. 4 (caption)", "Fig. 5 (page 10 image)", "Table 1 (page 11 image)", "Table 2 (page 11 image)"],
+ "code": {"repo": "https://github.com/hcmlab/does-difficulty-matter", "commit": "da6fac3f7bde3f630ea386dd634e46acf707f30b", "license": "none (no LICENSE file)",
+          "files_read": [{"path": "README.md", "lines": 12}, {"path": "requirements.txt", "lines": 36}, {"path": "plots/click_type_num_time/settings.json", "lines": 160}, {"path": "clustering.py (imports, parameters, outlier filter, k-means, tests, Apriori; skimmed)", "lines": 385}]},
+ "excluded": [{"path": "compare-conditions.py", "reason": "condition comparison (RQ1) is not the reproduced result"}, {"path": "data_utils.py", "reason": "loader only; to be read in the execute stage"}, {"path": "Section 2 Related Works, Appendix A, References", "reason": "skimmed at express depth"}],
+ "open_questions": ["clustering.py computes the Mahalanobis p-value with stats.chi2.cdf(d, 3) while 4 features are clustered; does df=3 change which 5 participants are removed?", "KMeans uses random_state 1010; how stable are the 5 clusters and the NLG difference across seeds and k?", "The paper says the omnibus NLG test is Kruskal-Wallis and perceived difficulty is ANOVA in 5.2, but KW for perceived difficulty in 5.1; which test does the code choose per measure?"]}

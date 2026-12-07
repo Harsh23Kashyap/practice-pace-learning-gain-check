@@ -1,0 +1,19 @@
+{
+ "null_eta2_partition": {
+  "mean": -0.0006805492770660094,
+  "sd": 0.03772822830364577,
+  "p99": 0.11113597862979945
+ },
+ "reported_eta2": 0.206,
+ "local_code_eta2": 0.2161,
+ "delta_ci_half_width_under_permuted_nlg": {
+  "75": {
+   "median_half_width": 0.14372432280701214,
+   "p90_half_width": 0.182347487791559
+  },
+  "50": {
+   "median_half_width": 0.21096898017548094,
+   "p90_half_width": 0.2550922820247322
+  }
+ }
+}

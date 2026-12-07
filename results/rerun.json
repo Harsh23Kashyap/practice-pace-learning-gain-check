@@ -1,0 +1,59 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, empty PYTHONPYCACHEPREFIX so src/__pycache__ is not read",
+ "commands": [
+  "./environment/.venv/bin/python -B scripts/rerun_clean.py run clean-1",
+  "./environment/.venv/bin/python -B scripts/rerun_clean.py run seed-2 20261204",
+  "./environment/.venv/bin/python -B scripts/rerun_clean.py compare"
+ ],
+ "compared": [
+  "n",
+  "clusters.kw_h",
+  "clusters.kw_p",
+  "clusters.eta2",
+  "time_bins.kw_h",
+  "time_bins.kw_p",
+  "time_bins.eta2",
+  "time_bins.bin_nlg_means",
+  "time_bins.bin_sizes",
+  "delta_eta2",
+  "delta_ci95",
+  "delta_boot_sd",
+  "spearman_time_nlg.rho",
+  "spearman_time_nlg.p",
+  "outcome",
+  "baseline.after_mahalanobis",
+  "baseline.k",
+  "baseline.cluster_sizes",
+  "baseline.kw_h",
+  "baseline.kw_eta2"
+ ],
+ "excluded_fields": [
+  "progress.jsonl timestamps",
+  "receipt seconds",
+  "bootstrap_seed (rerun-only field)"
+ ],
+ "tolerances": {
+  "same seed": "exact equality of every compared field (PROTOCOL.md, Rerun tolerance)",
+  "seed 20261204": "each interval bound within 0.02 and the same outcome label"
+ },
+ "matched": true,
+ "differences": [],
+ "seed_check": {
+  "seed": 20261204,
+  "ci95": [
+   -0.05805483776999526,
+   0.4411713377187889
+  ],
+  "sealed_ci95": [
+   -0.0461813349995639,
+   0.4476714044115995
+  ],
+  "bound_moves": [
+   0.011873502770431359,
+   0.006500066692810613
+  ],
+  "outcome": "inconclusive",
+  "within_tolerance": true
+ }
+}

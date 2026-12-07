@@ -1,0 +1,2 @@
+# Structural numbers, not results: the CC BY license version in the sources list
+4.0

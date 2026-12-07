@@ -1,0 +1,171 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 75 participants, the 4-feature clusters explain more NLG variance than 5 equal time-between-actions groups by 0.219 eta squared, 95% paired bootstrap interval [-0.046, 0.448] (2,000 resamples), so the result is inconclusive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/result.json#/delta_eta2",
+    "results/extension/run-1/result.json#/delta_ci95",
+    "results/extension/run-1/result.json#/outcome",
+    "results/extension/run-1/result.json#/n"
+   ],
+   "display_values": [
+    "75",
+    "4",
+    "5",
+    "0.219",
+    "95",
+    "-0.046",
+    "0.448",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval half-width of 0.247 is above the precision floor of 0.15 set before the run.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/result.json#/delta_ci95",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.247",
+    "0.15"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Control: the paper's k-means partition (sizes 25, 14, 9, 8, 19) gives Kruskal-Wallis H(4) = 19.13, p = 0.00074, eta squared 0.216.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/result.json#/clusters",
+    "results/extension/run-1/result.json#/baseline/cluster_sizes"
+   ],
+   "display_values": [
+    "25",
+    "14",
+    "9",
+    "8",
+    "19",
+    "4",
+    "19.13",
+    "0.00074",
+    "0.216"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Time groups of 15 give H(4) = 3.80, p = 0.433, eta squared -0.003; mean NLG per group 0.389, 0.278, 0.567, 0.422, 0.356.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/result.json#/time_bins"
+   ],
+   "display_values": [
+    "15",
+    "4",
+    "3.80",
+    "0.433",
+    "-0.003",
+    "0.389",
+    "0.278",
+    "0.567",
+    "0.422",
+    "0.356"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Spearman rho between time between actions and NLG is -0.014 (p = 0.903, n = 75).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/result.json#/spearman_time_nlg"
+   ],
+   "display_values": [
+    "-0.014",
+    "0.903",
+    "75"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The paper and its released log report cluster sizes 24, 14, 9, 8, 20 and H(4) = 18.43 (p = 0.0010, eta squared 0.206); the released code run here gives 25, 14, 9, 8, 19 and H(4) = 19.13, one participant in a different cluster.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/baseline.json#/released",
+    "results/baseline/baseline.json#/ours",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "24",
+    "14",
+    "9",
+    "8",
+    "20",
+    "4",
+    "18.43",
+    "0.0010",
+    "0.206",
+    "25",
+    "19",
+    "19.13"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The high-gain cluster has the highest mean NLG: 0.719 with n = 19 here, 0.700 with n = 20 in the paper.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/baseline.json#/ours/cluster_nlg_means",
+    "results/baseline/baseline.json#/released/means"
+   ],
+   "display_values": [
+    "0.719",
+    "19",
+    "0.700",
+    "20"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separate validator passes 23 of 23 checks and rejects 7 of 7 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "23",
+    "7"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun matches 20 of 20 compared fields; a second bootstrap seed gives [-0.058, 0.441], bounds moving 0.012 and 0.007 within the 0.02 tolerance.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/seed_check"
+   ],
+   "display_values": [
+    "20",
+    "-0.058",
+    "0.441",
+    "0.012",
+    "0.007",
+    "0.02"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Not run: cluster stability across seeds and k, the df = 4 Mahalanobis variant, a split-half check, and tracing the one-participant difference.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "4"
+   ]
+  }
+ ]
+}

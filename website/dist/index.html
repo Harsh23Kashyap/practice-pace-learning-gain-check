@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Click behaviour and learning gain: an independent check</title>
+  <meta name="description" content="An independent check of whether behaviour clusters in a tutoring system explain learning gain better than time between actions alone.">
+  <script type="module" crossorigin src="/practice-pace-learning-gain-check/assets/main-CrNy-Gpr.js"></script>
+  <link rel="stylesheet" crossorigin href="/practice-pace-learning-gain-check/assets/main-BIlBoB1f.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Schutt, Huber, Nasir, Conati and Andre, "Does Difficulty even Matter?"</p>
+  </header>
+  <main id="main">
+    <section class="first" aria-labelledby="q">
+      <div class="lead">
+        <h1 id="q">Do the paper's behaviour clusters explain learning gain better than time between actions alone?</h1>
+        <h2 class="setting">What the paper showed</h2>
+        <p>The authors grouped learners in a tutoring study by 4 features of their clicks and timing. k-means gave 5 clusters, and normalized learning gain (NLG) differed between them: in the paper's released log, H(4) = 18.43, p = 0.0010, with the high-gain cluster at a mean NLG of 0.700 (n = 20).</p>
+        <h2 class="setting">The released code, run here (control)</h2>
+        <p>On the same 75 participants, the authors' code gives clusters of 25, 14, 9, 8 and 19 and H(4) = 19.13, p = 0.00074, eta squared 0.216. The ordering holds.</p>
+        <h2 class="setting">Our extension: 5 time groups of 15</h2>
+        <p>Inconclusive. The clusters explain more NLG variance than equal time groups by 0.219 eta squared, but the 95% paired bootstrap interval on 75 participants is [-0.046, 0.448], so it does not rule out zero.</p>
+        <p><a class="action" href="#workbench">Compare the two groupings</a></p>
+      </div>
+      <div class="sheet-wrap">
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" hidden>
+          <p>The saved results could not be loaded. Check the connection and try again.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div id="app" hidden></div>
+      </div>
+    </section>
+
+    <section class="notes" aria-label="Details">
+      <details>
+        <summary>The paper: what it set out to do</summary>
+        <p>The study asked whether problem difficulty in a tutoring system matters for learning, and looked at how learners behaved while they worked. From click logs the authors built 4 features per learner, removed outliers with a Mahalanobis filter, scaled the features and ran k-means with k = 5. A Kruskal-Wallis test then compared NLG across clusters. In their released log the clusters have 24, 14, 9, 8 and 20 members, H(4) = 18.43, p = 0.0010, eta squared 0.206.</p>
+      </details>
+      <details>
+        <summary>Reproduction on the released code</summary>
+        <p>The released code and data, run unmodified with the authors' pinned versions, give 25, 14, 9, 8 and 19 members and H(4) = 19.13. One participant lands in a different cluster than in the released log. We did not trace why. The high-gain cluster still has the highest mean NLG: 0.719 with n = 19 here, 0.700 with n = 20 in the log. Label: released-output replay.</p>
+      </details>
+      <details>
+        <summary>Our extension: time groups against clusters</summary>
+        <p>We split the same 75 participants into 5 groups of 15 by mean time between actions and asked whether that single feature explains NLG as well as the 4-feature clusters. Time groups give H(4) = 3.80, p = 0.433, eta squared -0.003, with group means 0.389, 0.278, 0.567, 0.422 and 0.356 from fastest to slowest. Spearman rho between time and NLG is -0.014 (p = 0.903, n = 75).</p>
+        <p>The difference in eta squared is 0.219, 95% paired bootstrap interval [-0.046, 0.448] from 2,000 resamples. Its half-width, 0.247, is above the precision floor of 0.15 we set before the run, so 75 participants cannot separate the two readings. Label: actual local execution.</p>
+      </details>
+      <details>
+        <summary>Methods and limits</summary>
+        <ul>
+          <li>Eta squared from H is H minus k plus one, divided by n minus k; a value below zero means no effect.</li>
+          <li>One study, 75 participants, no held-out set: the extension ran on the same cohort as the replay.</li>
+          <li>The equal-count time split is one choice of cut points; others were not tried.</li>
+          <li>Not run: cluster stability across seeds and k, the Mahalanobis filter with df = 4, a split-half check, and tracing the one-participant difference.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Evidence and checks</summary>
+        <ul>
+          <li>A separate validator with no shared code passes 23 of 23 checks and rejects 7 of 7 planted corruptions. Label: separately implemented local validation.</li>
+          <li>A clean rerun matches 20 of 20 compared fields. A second bootstrap seed gives [-0.058, 0.441]; the bounds move 0.012 and 0.007, inside the 0.02 tolerance. Label: clean rerun.</li>
+          <li>Every number on this page comes from the study's claims file, and the export carries the data hash and claim ids.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: <a href="https://arxiv.org/abs/2311.01934v1">Schutt et al., "Does Difficulty even Matter?", arXiv</a>.</li>
+          <li>Data and code: <a href="https://github.com/hcmlab/does-difficulty-matter">hcmlab/does-difficulty-matter</a>. The repository has no license file, so none of its code is copied here; the analysis was reimplemented.</li>
+          <li>Design review signs from unslop by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Does Difficulty even Matter?" by Schutt, Huber, Nasir, Conati and Andre; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/practice-pace-learning-gain-check">Source and supplied research evidence</a></p></body>
+</html>

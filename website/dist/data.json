@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 75 participants, the 4-feature clusters explain more NLG variance than 5 equal time-between-actions groups by 0.219 eta squared, 95% paired bootstrap interval [-0.046, 0.448] (2,000 resamples), so the result is inconclusive.",
+   "display_values": [
+    "75",
+    "4",
+    "5",
+    "0.219",
+    "95",
+    "-0.046",
+    "0.448",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval half-width of 0.247 is above the precision floor of 0.15 set before the run.",
+   "display_values": [
+    "0.247",
+    "0.15"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Control: the paper's k-means partition (sizes 25, 14, 9, 8, 19) gives Kruskal-Wallis H(4) = 19.13, p = 0.00074, eta squared 0.216.",
+   "display_values": [
+    "25",
+    "14",
+    "9",
+    "8",
+    "19",
+    "4",
+    "19.13",
+    "0.00074",
+    "0.216"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Time groups of 15 give H(4) = 3.80, p = 0.433, eta squared -0.003; mean NLG per group 0.389, 0.278, 0.567, 0.422, 0.356.",
+   "display_values": [
+    "15",
+    "4",
+    "3.80",
+    "0.433",
+    "-0.003",
+    "0.389",
+    "0.278",
+    "0.567",
+    "0.422",
+    "0.356"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Spearman rho between time between actions and NLG is -0.014 (p = 0.903, n = 75).",
+   "display_values": [
+    "-0.014",
+    "0.903",
+    "75"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The paper and its released log report cluster sizes 24, 14, 9, 8, 20 and H(4) = 18.43 (p = 0.0010, eta squared 0.206); the released code run here gives 25, 14, 9, 8, 19 and H(4) = 19.13, one participant in a different cluster.",
+   "display_values": [
+    "24",
+    "14",
+    "9",
+    "8",
+    "20",
+    "4",
+    "18.43",
+    "0.0010",
+    "0.206",
+    "25",
+    "19",
+    "19.13"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The high-gain cluster has the highest mean NLG: 0.719 with n = 19 here, 0.700 with n = 20 in the paper.",
+   "display_values": [
+    "0.719",
+    "19",
+    "0.700",
+    "20"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separate validator passes 23 of 23 checks and rejects 7 of 7 planted corruptions.",
+   "display_values": [
+    "23",
+    "7"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun matches 20 of 20 compared fields; a second bootstrap seed gives [-0.058, 0.441], bounds moving 0.012 and 0.007 within the 0.02 tolerance.",
+   "display_values": [
+    "20",
+    "-0.058",
+    "0.441",
+    "0.012",
+    "0.007",
+    "0.02"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Not run: cluster stability across seeds and k, the df = 4 Mahalanobis variant, a split-half check, and tracing the one-participant difference.",
+   "display_values": [
+    "4"
+   ]
+  }
+ ],
+ "n": 75,
+ "clusters": {
+  "sizes": [
+   25,
+   14,
+   9,
+   8,
+   19
+  ],
+  "kw_h": 19.126125049029454,
+  "kw_p": 0.0007423429116362252,
+  "eta2": 0.21608750070042076,
+  "high_gain_index": 4,
+  "high_gain_mean": 0.7192982456140351
+ },
+ "time_bins": {
+  "sizes": [
+   15,
+   15,
+   15,
+   15,
+   15
+  ],
+  "means": [
+   0.3888888888888889,
+   0.27777777777777773,
+   0.5666666666666667,
+   0.4222222222222222,
+   0.3555555555555555
+  ],
+  "kw_h": 3.803497951810304,
+  "kw_p": 0.43325217701073593,
+  "eta2": -0.002807172116995657
+ },
+ "delta_eta2": 0.21889467281741642,
+ "delta_ci95": [
+  -0.0461813349995639,
+  0.4476714044115995
+ ],
+ "seed2_ci95": [
+  -0.05805483776999526,
+  0.4411713377187889
+ ],
+ "outcome": "inconclusive",
+ "spearman": {
+  "rho": -0.014308837181041834,
+  "p": 0.9030233180857681
+ },
+ "paper_log": {
+  "sizes": [
+   24,
+   14,
+   9,
+   8,
+   20
+  ],
+  "kw_h": 18.431502999286373,
+  "kw_p": 0.001016062205481349,
+  "eta2": 0.2061643285612339,
+  "high_gain_mean": 0.7
+ },
+ "data_sha256": "c9809c28498db92b20d8ff2ffbce3641953a7f36fd868a8eece85142b473a1be"
+}

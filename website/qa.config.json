@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["practice-pace-learning-gain-check-prefs"],
+  "steps": [
+    {"name": "choose time groups", "actions": [{"click": "[data-grouping=time]"}], "expect": [{"text": ["#setting", "time between actions"]}, {"text": ["#ev-n", "15 of 75"]}]},
+    {"name": "inspect the middle time group", "actions": [{"click": "[data-group='2']"}], "expect": [{"text": ["#ev-mean", "0.567"]}]},
+    {"name": "back to clusters shows the high-gain cluster", "actions": [{"click": "[data-grouping=clusters]"}], "expect": [{"text": ["#ev-mean", "0.719"]}, {"text": ["#ev-stats", "19.13"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"visible": "details:nth-of-type(4) li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "[data-grouping=time]"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

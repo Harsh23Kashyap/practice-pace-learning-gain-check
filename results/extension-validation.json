@@ -1,0 +1,180 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/run-1/result.json": "c63ec5e87cc4a2bc519c8ce2bde4da109fa4ff67f14bbc61e875a0a9853cca0b",
+  "results/extension/run-1/receipt.json.gz": "3611189d8e81464321cf2c10620c33cb8da2ef4e556d837319f02cec9b26e011",
+  "results/baseline/baseline.json": "94ed2f2ad9a3f0239f2ac74fca837dde97d30ba576098f735204e28d9fa4665a",
+  "PROTOCOL.md": "3c08f0b66ee707a8e78cde1623cad5224883bb7191e1bdfa43b34d7a05eb1cfd"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "n = 75 and equals baseline count",
+   "ok": true,
+   "detail": "result 75, recomputed 75"
+  },
+  {
+   "name": "k = 5 by kneedle",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cluster sizes as a multiset",
+   "ok": true,
+   "detail": "result [8, 9, 14, 19, 25], recomputed [8, 9, 14, 19, 25]"
+  },
+  {
+   "name": "cluster sizes sum to n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bin sizes 15 x 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "clusters.kw_h",
+   "ok": true,
+   "detail": "result 19.126125049029454, recomputed 19.126125049029454"
+  },
+  {
+   "name": "clusters.kw_p",
+   "ok": true,
+   "detail": "result 0.0007423429116362252, recomputed 0.0007423429116362252"
+  },
+  {
+   "name": "clusters.eta2",
+   "ok": true,
+   "detail": "result 0.21608750070042076, recomputed 0.21608750070042076"
+  },
+  {
+   "name": "time_bins.kw_h",
+   "ok": true,
+   "detail": "result 3.803497951810304, recomputed 3.803497951810304"
+  },
+  {
+   "name": "time_bins.kw_p",
+   "ok": true,
+   "detail": "result 0.43325217701073593, recomputed 0.43325217701073593"
+  },
+  {
+   "name": "time_bins.eta2",
+   "ok": true,
+   "detail": "result -0.002807172116995657, recomputed -0.002807172116995657"
+  },
+  {
+   "name": "clusters eta2 identity (H - k + 1)/(n - k)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "time_bins eta2 identity (H - k + 1)/(n - k)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "baseline block equals clusters block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bin NLG means in time order",
+   "ok": true,
+   "detail": "recomputed [0.3888888888888889, 0.27777777777777773, 0.5666666666666667, 0.4222222222222222, 0.3555555555555555]"
+  },
+  {
+   "name": "primary endpoint delta eta2",
+   "ok": true,
+   "detail": "result 0.21889467281741642, recomputed 0.21889467281741642"
+  },
+  {
+   "name": "delta identity eta2(clusters) - eta2(bins)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "delta 95% interval (same seed, exact)",
+   "ok": true,
+   "detail": "result [-0.0461813349995639, 0.4476714044115995], recomputed [-0.0461813349995639, 0.4476714044115995]"
+  },
+  {
+   "name": "spearman rho and p",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "outcome label by the protocol rule",
+   "ok": true,
+   "detail": "result inconclusive, recomputed inconclusive"
+  },
+  {
+   "name": "result.json equals the receipt stdout",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input sha256 match the receipt",
+   "ok": true,
+   "detail": "4 files"
+  },
+  {
+   "name": "baseline.json cohort counts match",
+   "ok": true,
+   "detail": "recomputed {'n_input': 91, 'after_na': 80, 'after_mahalanobis': 75}"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder the time-bin NLG means",
+   "rejected": true
+  },
+  {
+   "name": "score change: delta eta2 + 0.01",
+   "rejected": true
+  },
+  {
+   "name": "score change: lower bound to 0.001",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one participant moves cluster",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one participant moves time bin",
+   "rejected": true
+  },
+  {
+   "name": "label flip: outcome inconclusive to H2",
+   "rejected": true
+  },
+  {
+   "name": "label flip in data: one participant NLG x to 1 - x",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.21889467281741642,
+  "delta_ci95": [
+   -0.0461813349995639,
+   0.4476714044115995
+  ],
+  "cluster_eta2": 0.21608750070042076,
+  "time_bin_eta2": -0.002807172116995657,
+  "time_bin_p": 0.43325217701073593,
+  "outcome": "inconclusive",
+  "counts": {
+   "n_input": 91,
+   "after_na": 80,
+   "after_mahalanobis": 75
+  },
+  "cluster_sizes": [
+   8,
+   9,
+   14,
+   19,
+   25
+  ]
+ }
+}
