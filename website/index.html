@@ -12,7 +12,7 @@
   <header class="masthead">
     <p class="kicker">Independent study of Schutt, Huber, Nasir, Conati and Andre, "Does Difficulty even Matter?"</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="first" aria-labelledby="q">
       <div class="lead">
         <h1 id="q">Can practice pace alone explain learning gains?</h1>
@@ -36,7 +36,7 @@
 
     <section class="notes" aria-label="Details">
       <details>
-        <summary>The paper: what it set out to do</summary>
+        <summary>How the paper groups learners by practice behavior</summary>
         <p>The study asked whether problem difficulty in a tutoring system matters for learning, and looked at how learners behaved while they worked. From click logs the authors built 4 features per learner, removed outliers with a Mahalanobis filter, scaled the features and ran k-means with k = 5. A Kruskal-Wallis test then compared NLG across clusters. In their released log the clusters have 24, 14, 9, 8 and 20 members, H(4) = 18.43, p = 0.0010, eta squared 0.206.</p>
       </details>
       <details>
@@ -44,7 +44,7 @@
         <p>The released code and data, run unmodified with the authors' pinned versions, give 25, 14, 9, 8 and 19 members and H(4) = 19.13. One participant lands in a different cluster than in the released log. We did not trace why. The high-gain cluster still has the highest mean NLG: 0.719 with n = 19 here, 0.700 with n = 20 in the log. Label: released-output replay.</p>
       </details>
       <details>
-        <summary>Our extension: time groups against clusters</summary>
+        <summary>Comparing groups based on timing with the original clusters</summary>
         <p>We split the same 75 participants into 5 groups of 15 by mean time between actions and asked whether that single feature explains NLG as well as the 4-feature clusters. Time groups give H(4) = 3.80, p = 0.433, eta squared -0.003, with group means 0.389, 0.278, 0.567, 0.422 and 0.356 from fastest to slowest. Spearman rho between time and NLG is -0.014 (p = 0.903, n = 75).</p>
         <p>The difference in eta squared is 0.219, 95% paired bootstrap interval [-0.046, 0.448] from 2,000 resamples. Its half-width, 0.247, is above the precision floor of 0.15 we set before the run, so 75 participants cannot separate the two readings. Label: actual local execution.</p>
       </details>
