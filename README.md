@@ -2,6 +2,9 @@
 
 An independent study of the paper by Schutt, Huber, Nasir, Conati and Andre, "Does Difficulty even Matter? Investigating Difficulty Adjustment and Practice Behavior in an Open-Ended Learning Task" (arXiv 2311.01934v1, LAK 2024). It uses the authors' released data and code (https://github.com/hcmlab/does-difficulty-matter, commit da6fac3).
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/practice-pace-learning-gain-check/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/practice-pace-learning-gain-check)
+
 ## The question
 
 The paper clusters 75 learners by 4 practice-behaviour features with k-means (k = 5) and finds that one cluster has higher normalized learning gain (NLG). Does a single feature, mean time between actions, split into 5 equal groups, explain NLG as well as the 4-feature clusters?
