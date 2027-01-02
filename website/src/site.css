@@ -68,3 +68,5 @@ details { border-bottom: 1px solid var(--rule); padding: 0.25rem 0; }
 summary { font: 600 1rem/1.5 var(--sans); cursor: pointer; display: flex; align-items: center; }
 details p, details ul { margin: 0.5rem 0 1rem; }
 footer { font-family: var(--sans); font-size: 0.9rem; color: var(--ink-2); padding-bottom: 2rem; }
+
+.chart .compact-practice { max-width: 30rem; }

@@ -51,15 +51,18 @@ function stats(d: Study, g: Grouping) {
   return { h: s.kw_h.toFixed(2), p: g === "clusters" ? s.kw_p.toFixed(5) : f3(s.kw_p), eta2: f3(s.eta2) };
 }
 
+const compactPracticeInterval = matchMedia("(max-width: 760px)");
+
 function intervalChart(d: Study): string {
-  const lo = -0.1, hi = 0.5, w = 560, x = (v: number) => 24 + ((v - lo) / (hi - lo)) * (w - 48);
+  const compact = compactPracticeInterval.matches;
+  const lo = -0.1, hi = 0.5, w = compact ? 260 : 560, x = (v: number) => 24 + ((v - lo) / (hi - lo)) * (w - 48);
   const row = (ci: [number, number], y: number, mark: string, label: string) =>
     `<line x1="${x(ci[0])}" x2="${x(ci[1])}" y1="${y}" y2="${y}" class="${mark}" stroke-width="4"/>` +
-    `<text x="${x(ci[1])}" y="${y - 12}" class="lbl" text-anchor="end">${label}</text>`;
-  const ticks = [-0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) =>
+    `<text x="${compact ? 24 : x(ci[1])}" y="${y - 12}" class="lbl" text-anchor="${compact ? "start" : "end"}">${label}</text>`;
+  const ticks = (compact ? [-0.1, 0, 0.2, 0.5] : [-0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5]).map((v) =>
     `<line x1="${x(v)}" x2="${x(v)}" y1="120" y2="126" class="axis"/>` +
     `<text x="${x(v)}" y="142" class="lbl" text-anchor="middle">${v === 0 ? "0" : v.toFixed(1)}</text>`).join("");
-  return `<svg viewBox="0 0 ${w} 152" role="img" aria-labelledby="chart-title chart-desc">
+  return `<svg class="${compact ? "compact-practice" : ""}" viewBox="0 0 ${w} 152" role="img" aria-labelledby="chart-title chart-desc">
     <title id="chart-title">Difference in eta squared, clusters minus time groups</title>
     <desc id="chart-desc">Point estimate ${f3(d.delta_eta2)}. First seed 95% interval from ${f3(d.delta_ci95[0])} to ${f3(d.delta_ci95[1])}. Second seed interval from ${f3(d.seed2_ci95[0])} to ${f3(d.seed2_ci95[1])}. Both cross zero.</desc>
     <line x1="${x(0)}" x2="${x(0)}" y1="18" y2="120" class="zero"/>
@@ -72,6 +75,7 @@ function intervalChart(d: Study): string {
 }
 
 function render(d: Study): void {
+  compactPracticeInterval.onchange = () => { document.querySelector("#practice-interval")!.innerHTML = intervalChart(d); };
   if (!(state.grouping in GROUPINGS)) state.grouping = "clusters";
   if (state.group < 0 || state.group > 4) state.group = 0;
   app.innerHTML = `
@@ -90,7 +94,7 @@ function render(d: Study): void {
       </div>
       <h3 class="setting">Compare: clusters minus time groups, our extension</h3>
       <p id="compare"></p>
-      <figure class="chart">${intervalChart(d)}<figcaption>Paired bootstrap intervals for the difference, ${d.n} participants. Both seeds cross zero, so the result is ${d.outcome}.</figcaption></figure>
+      <figure class="chart"><div id="practice-interval">${intervalChart(d)}</div><figcaption>Paired bootstrap intervals for the difference, ${d.n} participants. Both seeds cross zero, so the result is ${d.outcome}.</figcaption></figure>
       <button type="button" id="export">Export comparison card</button>
     </section>`;
 
